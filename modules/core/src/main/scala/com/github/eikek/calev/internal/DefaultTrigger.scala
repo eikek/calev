@@ -154,29 +154,30 @@ object DefaultTrigger extends Trigger {
       val min = Sec
       val max = Year
 
+      // note that members must be `def` because they refer to each other
       case object Sec extends Pos {
-        val next = Min
-        val prev = Year
+        def next = Min
+        def prev = Year
       }
       case object Min extends Pos {
-        val next = Hour
-        val prev = Sec
+        def next = Hour
+        def prev = Sec
       }
       case object Hour extends Pos {
-        val next = Day
-        val prev = Min
+        def next = Day
+        def prev = Min
       }
       case object Day extends Pos {
-        val next = Month
-        val prev = Hour
+        def next = Month
+        def prev = Hour
       }
       case object Month extends Pos {
-        val next = Year
-        val prev = Day
+        def next = Year
+        def prev = Day
       }
       case object Year extends Pos {
-        val next = Sec
-        val prev = Month
+        def next = Sec
+        def prev = Month
       }
     }
   }
