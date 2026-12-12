@@ -2,16 +2,17 @@ import sbt._
 
 object Dependencies {
 
-  val akkaVersion = "2.6.20"
-  val circeVersion = "0.14.15"
-  val doobieVersion = "1.0.0-RC10"
-  val fs2Version = "3.12.2"
-  val h2Version = "2.4.240"
-  val jacksonVersion = "2.20.0"
+  val akkaVersion = "2.8.8"
+  val circeVersion = "0.14.17"
+  val doobieVersion = "1.0.0-RC12"
+  val fs2Version = "3.16.0"
+  val h2Version = "2.5.252"
+  val jacksonVersion = "2.23.0"
   val log4sVersion = "1.8.2"
-  val logbackVersion = "1.5.20"
-  val munitVersion = "1.2.0"
-  val scalaTestVersion = "3.2.19"
+  val logbackVersion = "1.6.8"
+  val munitVersion = "1.3.6"
+  val munitScalaCheckVersion = "1.3.1"
+  val scalaTestVersion = "3.2.20"
 
   val scalaTest = Seq(
     "org.scalatest" %% "scalatest" % scalaTestVersion % Test
@@ -19,7 +20,7 @@ object Dependencies {
 
   val munit = Seq(
     "org.scalameta" %% "munit" % munitVersion,
-    "org.scalameta" %% "munit-scalacheck" % munitVersion
+    "org.scalameta" %% "munit-scalacheck" % munitScalaCheckVersion
   )
 
   val fs2 = Seq(
