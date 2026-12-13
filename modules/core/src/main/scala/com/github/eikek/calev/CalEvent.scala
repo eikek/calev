@@ -11,14 +11,17 @@ final case class CalEvent(
     zone: Option[ZoneId] = None
 ) {
 
-  def contains(zdate: ZonedDateTime, dstOffsetHour: Int = 0): Boolean = {
+  def contains(ts: Instant): Boolean =
+    contains(ts.atZone(zone.getOrElse(CalEvent.UTC)))
+
+  def contains(zdate: ZonedDateTime): Boolean = {
     val zd = zone.map(z => zdate.withZoneSameInstant(z)).getOrElse(zdate)
 
     weekday.contains(Weekday.from(zd.getDayOfWeek)) &&
     date.year.contains(zd.getYear()) &&
     date.month.contains(zd.getMonth().getValue()) &&
     date.day.contains(zd.getDayOfMonth()) &&
-    time.hour.contains(zd.getHour() - dstOffsetHour) &&
+    time.hour.contains(zd.getHour()) &&
     time.minute.contains(zd.getMinute()) &&
     time.seconds.contains(zd.getSecond())
   }
