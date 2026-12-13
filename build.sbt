@@ -1,8 +1,8 @@
 import com.github.sbt.git.SbtGit.GitKeys
 
-val scala212 = "2.12.20"
-val scala213 = "2.13.16"
-val scala3 = "3.3.7" // LTS
+val scala212 = "2.12.21"
+val scala213 = "2.13.18"
+val scala3 = "3.3.9" // LTS
 
 val updateReadme = inputKey[Unit]("Update readme")
 
@@ -52,15 +52,15 @@ val sharedSettings = Seq(
   crossScalaVersions := Seq(scala212, scala213, scala3),
   Test / console / scalacOptions := Seq(),
   Compile / console / scalacOptions := Seq(),
-  licenses := Seq("MIT" -> url("http://spdx.org/licenses/MIT")),
-  homepage := Some(url("https://github.com/eikek/calev")),
+  licenses := Seq("MIT" -> uri("http://spdx.org/licenses/MIT")),
+  homepage := Some(uri("https://github.com/eikek/calev")),
   versionScheme := Some("early-semver")
 ) ++ publishSettings
 
 lazy val publishSettings = Seq(
   scmInfo := Some(
     ScmInfo(
-      url("https://github.com/eikek/calev.git"),
+      uri("https://github.com/eikek/calev.git"),
       "scm:git:git@github.com:eikek/calev.git"
     )
   ),
@@ -68,7 +68,7 @@ lazy val publishSettings = Seq(
     Developer(
       id = "eikek",
       name = "Eike Kettner",
-      url = url("https://github.com/eikek"),
+      url = uri("https://github.com/eikek"),
       email = ""
     )
   ),
@@ -106,9 +106,7 @@ val scalafixSettings = Seq(
   semanticdbVersion := scalafixSemanticdb.revision // use Scalafix compatible version
 )
 
-lazy val core = crossProject(JSPlatform, JVMPlatform)
-  .crossType(CrossType.Pure)
-  .withoutSuffixFor(JVMPlatform)
+lazy val core = project
   .in(file("modules/core"))
   .settings(sharedSettings)
   .settings(testSettings)
@@ -120,9 +118,7 @@ lazy val core = crossProject(JSPlatform, JVMPlatform)
         Dependencies.fs2io.map(_ % Test)
   )
 
-lazy val fs2 = crossProject(JSPlatform, JVMPlatform)
-  .crossType(CrossType.Pure)
-  .withoutSuffixFor(JVMPlatform)
+lazy val fs2 = project
   .in(file("modules/fs2"))
   .settings(sharedSettings)
   .settings(testSettings)
@@ -145,11 +141,9 @@ lazy val doobie = project
       Dependencies.doobie ++
         Dependencies.h2.map(_ % Test)
   )
-  .dependsOn(core.jvm)
+  .dependsOn(core)
 
-lazy val circe = crossProject(JSPlatform, JVMPlatform)
-  .crossType(CrossType.Pure)
-  .withoutSuffixFor(JVMPlatform)
+lazy val circe = project
   .in(file("modules/circe"))
   .settings(sharedSettings)
   .settings(testSettings)
@@ -164,7 +158,7 @@ lazy val circe = crossProject(JSPlatform, JVMPlatform)
 
 lazy val jackson = project
   .in(file("modules/jackson"))
-  .dependsOn(core.jvm)
+  .dependsOn(core)
   .settings(sharedSettings)
   .settings(testSettings)
   .settings(scalafixSettings)
@@ -174,7 +168,7 @@ lazy val jackson = project
     developers += Developer(
       id = "pawelkaczor",
       name = "Paweł Kaczor",
-      url = url("https://github.com/pawelkaczor"),
+      url = uri("https://github.com/pawelkaczor"),
       email = ""
     ),
     libraryDependencies ++=
@@ -183,7 +177,7 @@ lazy val jackson = project
 
 lazy val akka = project
   .in(file("modules/akka"))
-  .dependsOn(core.jvm)
+  .dependsOn(core)
   .settings(sharedSettings)
   .settings(scalafixSettings)
   .settings(
@@ -192,7 +186,7 @@ lazy val akka = project
     developers += Developer(
       id = "pawelkaczor",
       name = "Paweł Kaczor",
-      url = url("https://github.com/pawelkaczor"),
+      url = uri("https://github.com/pawelkaczor"),
       email = ""
     ),
     libraryDependencies ++=
@@ -222,7 +216,7 @@ lazy val readme = project
       ()
     }
   )
-  .dependsOn(core.jvm, fs2.jvm, doobie, circe.jvm, jackson, akka)
+  .dependsOn(core, fs2, doobie, circe, jackson, akka)
 
 val root = project
   .in(file("."))
@@ -233,13 +227,10 @@ val root = project
     crossScalaVersions := Nil
   )
   .aggregate(
-    core.jvm,
-    core.js,
-    fs2.jvm,
-    fs2.js,
+    core,
+    fs2,
     doobie,
-    circe.jvm,
-    circe.js,
+    circe,
     jackson,
     akka
   )

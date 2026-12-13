@@ -1,11 +1,10 @@
 # calev
 [![CI](https://github.com/eikek/calev/actions/workflows/ci.yml/badge.svg)](https://github.com/eikek/calev/actions/workflows/ci.yml)
 [![Scaladex](https://index.scala-lang.org/eikek/calev/latest.svg?color=blue)](https://index.scala-lang.org/eikek/calev/calev-core)
-[![Scala Steward badge](https://img.shields.io/badge/Scala_Steward-helping-blue.svg?style=flat&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAMAAAARSr4IAAAAVFBMVEUAAACHjojlOy5NWlrKzcYRKjGFjIbp293YycuLa3pYY2LSqql4f3pCUFTgSjNodYRmcXUsPD/NTTbjRS+2jomhgnzNc223cGvZS0HaSD0XLjbaSjElhIr+AAAAAXRSTlMAQObYZgAAAHlJREFUCNdNyosOwyAIhWHAQS1Vt7a77/3fcxxdmv0xwmckutAR1nkm4ggbyEcg/wWmlGLDAA3oL50xi6fk5ffZ3E2E3QfZDCcCN2YtbEWZt+Drc6u6rlqv7Uk0LdKqqr5rk2UCRXOk0vmQKGfc94nOJyQjouF9H/wCc9gECEYfONoAAAAASUVORK5CYII=)](https://scala-steward.org)
 
 Small Scala library for parsing systemd.time like calendar event
-expressions. It is available for Scala (JVM and ScalaJS) 2.12, 2.13
-and 3.0. The core module has no dependencies.
+expressions. It is available for Scala 2.12, 2.13 and 3.0. The core
+module has no dependencies.
 
 ## What are calendar events?
 
@@ -49,7 +48,7 @@ compared to systemd:
 ## Modules
 
 - The *core* module has zero dependencies and implements the parser
-  and generator for calendar events. It is also published for ScalaJS.
+  and generator for calendar events. 
   With sbt, use:
   ```sbt
   libraryDependencies += "com.github.eikek" %% "calev-core" % "0.7.2"
@@ -58,8 +57,7 @@ compared to systemd:
   [FS2](https://github.com/functional-streams-for-scala/fs2) streams.
   These were taken, thankfully and slightly modified to exchange cron expressions
   for calendar events, from the
-  [fs2-cron](https://github.com/fthomas/fs2-cron) library.  It is also published
-  for ScalaJS. With sbt, use
+  [fs2-cron](https://github.com/fthomas/fs2-cron) library.  With sbt, use
   ```sbt
   libraryDependencies += "com.github.eikek" %% "calev-fs2" % "0.7.2"
   ```
@@ -70,8 +68,7 @@ compared to systemd:
   libraryDependencies += "com.github.eikek" %% "calev-doobie" % "0.7.2"
   ```
 - The *circe* module defines a json decoder and encoder for `CalEvent`
-  instances to use with [circe](https://github.com/circe/circe).  It is also
-  published for ScalaJS.
+  instances to use with [circe](https://github.com/circe/circe).
   ```sbt
   libraryDependencies += "com.github.eikek" %% "calev-circe" % "0.7.2"
   ```
@@ -169,16 +166,16 @@ import java.time._
 ce.asString
 // res4: String = "*-*-* 00/2:00:00"
 val now = LocalDateTime.now
-// now: LocalDateTime = 2024-05-26T10:08:08.053769386
+// now: LocalDateTime = 2026-12-13T01:05:40.324685980
 ce.nextElapse(now)
-// res5: Option[LocalDateTime] = Some(value = 2024-05-26T12:00)
+// res5: Option[LocalDateTime] = Some(value = 2026-12-13T02:00)
 ce.nextElapses(now, 5)
 // res6: List[LocalDateTime] = List(
-//   2024-05-26T12:00,
-//   2024-05-26T14:00,
-//   2024-05-26T16:00,
-//   2024-05-26T18:00,
-//   2024-05-26T20:00
+//   2026-12-13T02:00,
+//   2026-12-13T04:00,
+//   2026-12-13T06:00,
+//   2026-12-13T08:00,
+//   2026-12-13T10:00
 // )
 ```
 
@@ -215,7 +212,7 @@ val everyTwoSeconds = CalEvent.unsafe("*-*-* *:*:0/2")
 //   zone = None
 // )
 val scheduler = Scheduler.systemDefault[IO]
-// scheduler: Scheduler[IO] = com.github.eikek.calev.fs2.Scheduler$$anon$1@2899745e
+// scheduler: Scheduler[IO] = com.github.eikek.calev.fs2.Scheduler$$anon$1@32105b79
 
 val printTime = Stream.eval(IO(println(LocalTime.now)))
 // printTime: Stream[IO, Unit] = Stream(..)
@@ -225,9 +222,9 @@ val task = scheduler.awakeEvery(everyTwoSeconds) >> printTime
 
 import cats.effect.unsafe.implicits._
 task.take(3).compile.drain.unsafeRunSync()
-// 10:08:10.006032431
-// 10:08:12.000529963
-// 10:08:14.000333048
+// 01:05:42.004668748
+// 01:05:44.000339083
+// 01:05:46.001133671
 ```
 
 
@@ -262,7 +259,7 @@ val insert =
   sql"INSERT INTO mytable (event) VALUES (${r.event})".update.run
 // insert: ConnectionIO[Int] = Suspend(
 //   a = Uncancelable(
-//     body = cats.effect.kernel.MonadCancel$$Lambda$2310/0x00000008018c29c0@18f7a872
+//     body = cats.effect.kernel.MonadCancel$$Lambda$2595/0x00007fa0d8995c28@7d939b7e
 //   )
 // )
 
@@ -270,7 +267,7 @@ val select =
   sql"SELECT event FROM mytable WHERE id = 1".query[Record].unique
 // select: ConnectionIO[Record] = Suspend(
 //   a = Uncancelable(
-//     body = cats.effect.kernel.MonadCancel$$Lambda$2310/0x00000008018c29c0@61defefb
+//     body = cats.effect.kernel.MonadCancel$$Lambda$2595/0x00007fa0d8995c28@7433eefd
 //   )
 // )
 ```
@@ -360,7 +357,7 @@ val jackson = JsonMapper
   .builder()
   .addModule(new CalevModule())
   .build()
-// jackson: JsonMapper = com.fasterxml.jackson.databind.json.JsonMapper@648100de
+// jackson: JsonMapper = com.fasterxml.jackson.databind.json.JsonMapper@5c9dae0e
 
 val myEvent    = CalEvent.unsafe("Mon *-*-* 05:00/10:00")
 // myEvent: CalEvent = CalEvent(
@@ -428,7 +425,7 @@ CalevBehaviors.withCalevTimers[Message]() { scheduler =>
         same
     }
 }
-// res9: Behavior[Message] = Deferred(TimerSchedulerImpl.scala:29)
+// res9: Behavior[Message] = Deferred(TimerSchedulerImpl.scala:30)
 ```
 
 Use ```CalevBehaviors.withCalendarEvent``` to schedule messages according 
@@ -482,7 +479,7 @@ calevScheduler().scheduleOnceWithCalendarEvent(calEvent, () => {
   )
 })
 // res11: Option[<none>.<root>.akka.actor.Cancellable] = Some(
-//   value = akka.actor.LightArrayRevolverScheduler$TaskHolder@44929971
+//   value = akka.actor.LightArrayRevolverScheduler$TaskHolder@6727aaad
 // )
 system.terminate()
 ```

@@ -6,7 +6,7 @@ import munit._
 
 class TriggerDataTest extends FunSuite {
 
-  val resource = "trigger-data.txt"
+  val resource = "/trigger-data.txt"
 
   val data =
     TestDataSet
