@@ -51,7 +51,7 @@ compared to systemd:
   and generator for calendar events. 
   With sbt, use:
   ```sbt
-  libraryDependencies += "com.github.eikek" %% "calev-core" % "0.7.2"
+  libraryDependencies += "com.github.eikek" %% "calev-core" % "0.9.0"
   ```
 - The *fs2* module contains utilities to work with
   [FS2](https://github.com/functional-streams-for-scala/fs2) streams.
@@ -59,27 +59,27 @@ compared to systemd:
   for calendar events, from the
   [fs2-cron](https://github.com/fthomas/fs2-cron) library.  With sbt, use
   ```sbt
-  libraryDependencies += "com.github.eikek" %% "calev-fs2" % "0.7.2"
+  libraryDependencies += "com.github.eikek" %% "calev-fs2" % "0.9.0"
   ```
 - The *doobie* module contains `Meta`, `Read` and `Write` instances
   for `CalEvent` to use with
   [doobie](https://github.com/tpolecat/doobie).
   ```sbt
-  libraryDependencies += "com.github.eikek" %% "calev-doobie" % "0.7.2"
+  libraryDependencies += "com.github.eikek" %% "calev-doobie" % "0.9.0"
   ```
 - The *circe* module defines a json decoder and encoder for `CalEvent`
   instances to use with [circe](https://github.com/circe/circe).
   ```sbt
-  libraryDependencies += "com.github.eikek" %% "calev-circe" % "0.7.2"
+  libraryDependencies += "com.github.eikek" %% "calev-circe" % "0.9.0"
   ```
 - The *jackson* module defines `CalevModule` for [Jackson](https://github.com/FasterXML/jackson)
   ```sbt
-  libraryDependencies += "com.github.eikek" %% "calev-jackson" % "0.7.2"
+  libraryDependencies += "com.github.eikek" %% "calev-jackson" % "0.9.0"
   ```
 - The *akka* module allows to use calendar events with [Akka Scheduler](https://doc.akka.io/docs/akka/current/scheduler.html)
   and [Akka Timers](https://doc.akka.io/docs/akka/current/typed/interaction-patterns.html#typed-scheduling). 
   ```sbt
-  libraryDependencies += "com.github.eikek" %% "calev-akka" % "0.7.2"
+  libraryDependencies += "com.github.eikek" %% "calev-akka" % "0.9.0"
   ```
 
 Note that the fs2 module is also available via
@@ -166,7 +166,7 @@ import java.time._
 ce.asString
 // res4: String = "*-*-* 00/2:00:00"
 val now = LocalDateTime.now
-// now: LocalDateTime = 2026-12-13T01:05:40.324685980
+// now: LocalDateTime = 2026-12-13T01:51:13.398696285
 ce.nextElapse(now)
 // res5: Option[LocalDateTime] = Some(value = 2026-12-13T02:00)
 ce.nextElapses(now, 5)
@@ -212,7 +212,7 @@ val everyTwoSeconds = CalEvent.unsafe("*-*-* *:*:0/2")
 //   zone = None
 // )
 val scheduler = Scheduler.systemDefault[IO]
-// scheduler: Scheduler[IO] = com.github.eikek.calev.fs2.Scheduler$$anon$1@32105b79
+// scheduler: Scheduler[IO] = com.github.eikek.calev.fs2.Scheduler$$anon$1@e62e81
 
 val printTime = Stream.eval(IO(println(LocalTime.now)))
 // printTime: Stream[IO, Unit] = Stream(..)
@@ -222,9 +222,9 @@ val task = scheduler.awakeEvery(everyTwoSeconds) >> printTime
 
 import cats.effect.unsafe.implicits._
 task.take(3).compile.drain.unsafeRunSync()
-// 01:05:42.004668748
-// 01:05:44.000339083
-// 01:05:46.001133671
+// 01:51:14.004075814
+// 01:51:16.001153904
+// 01:51:18.001491629
 ```
 
 
@@ -259,7 +259,7 @@ val insert =
   sql"INSERT INTO mytable (event) VALUES (${r.event})".update.run
 // insert: ConnectionIO[Int] = Suspend(
 //   a = Uncancelable(
-//     body = cats.effect.kernel.MonadCancel$$Lambda$2595/0x00007fa0d8995c28@7d939b7e
+//     body = cats.effect.kernel.MonadCancel$$Lambda$2596/0x00007a6bd8996978@25388148
 //   )
 // )
 
@@ -267,7 +267,7 @@ val select =
   sql"SELECT event FROM mytable WHERE id = 1".query[Record].unique
 // select: ConnectionIO[Record] = Suspend(
 //   a = Uncancelable(
-//     body = cats.effect.kernel.MonadCancel$$Lambda$2595/0x00007fa0d8995c28@7433eefd
+//     body = cats.effect.kernel.MonadCancel$$Lambda$2596/0x00007a6bd8996978@3404dfbd
 //   )
 // )
 ```
@@ -357,7 +357,7 @@ val jackson = JsonMapper
   .builder()
   .addModule(new CalevModule())
   .build()
-// jackson: JsonMapper = com.fasterxml.jackson.databind.json.JsonMapper@5c9dae0e
+// jackson: JsonMapper = com.fasterxml.jackson.databind.json.JsonMapper@63701d97
 
 val myEvent    = CalEvent.unsafe("Mon *-*-* 05:00/10:00")
 // myEvent: CalEvent = CalEvent(
@@ -479,7 +479,7 @@ calevScheduler().scheduleOnceWithCalendarEvent(calEvent, () => {
   )
 })
 // res11: Option[<none>.<root>.akka.actor.Cancellable] = Some(
-//   value = akka.actor.LightArrayRevolverScheduler$TaskHolder@6727aaad
+//   value = akka.actor.LightArrayRevolverScheduler$TaskHolder@38e61fd3
 // )
 system.terminate()
 ```

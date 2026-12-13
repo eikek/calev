@@ -1,1 +1,1 @@
-ThisBuild / latestRelease := "0.7.2"
+ThisBuild / latestRelease := "0.9.0"
